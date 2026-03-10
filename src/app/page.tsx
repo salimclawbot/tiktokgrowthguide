@@ -1,0 +1,6 @@
+import { Metadata } from "next"; import Link from "next/link"; import { getAllSlugs, getArticle } from "@/lib/articles";
+export const metadata: Metadata = { title:"TikTok Growth Guide: Grow From 0 to 10K Followers (2026)",description:"Free TikTok growth guides for 2026. Viral content strategy, algorithm tips, posting schedules — everything you need to grow your TikTok fast.",alternates:{canonical:"https://tiktokgrowthguide.com"}};
+export default async function HomePage() {
+  const articles = (await Promise.all(getAllSlugs().map(s=>getArticle(s)))).filter(Boolean);
+  return (<main className="max-w-4xl mx-auto px-4 py-12"><h1 className="text-4xl font-bold text-slate-900 mb-4">TikTok Growth Guide</h1><p className="text-xl text-slate-600 mb-12">Grow your TikTok from 0 to 10K followers in 2026 with proven strategies.</p><div className="grid gap-6">{articles.map(a=>a&&(<Link key={a.slug} href={`/${a.slug}`} className="block p-6 border border-slate-200 rounded-xl hover:border-red-400 hover:shadow-md transition-all"><h2 className="text-xl font-semibold text-slate-900 mb-2">{a.title}</h2><p className="text-slate-600">{a.description}</p><span className="inline-block mt-3 text-sm font-medium text-red-600">Read guide →</span></Link>))}</div></main>);
+}
